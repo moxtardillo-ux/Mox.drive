@@ -2,7 +2,7 @@
 /* ---------- Conduite libre ---------- */
 const me={x:216,z:-60,y:0,pitch:0,yaw:0,v:0,steer:0,spin:0};let nearSpot=null;
 function startExplore(){
-  buildCity();if(!g.demo)newRace(true);
+  buildCity();initLife();if(!g.demo)newRace(true);
   Object.assign(me,{v:0,steer:0});nearSpot=null;show("explore");
 }
 function useSpot(){
@@ -33,6 +33,7 @@ function updateExplore(dt){
     else{if(n.d>MW-1.2){const k=(MW-1.2)/n.d;me.x=n.x+(me.x-n.x)*k;me.z=n.z+(me.z-n.z)*k;me.v*=1-Math.min(1,dt*1.5)}
       me.y=n.y;me.pitch=Math.atan(n.slope*Math.cos(me.yaw-n.h))}
   }
+  updateLife(dt);
   nearSpot=spots.find(s=>Math.hypot(s.x-me.x,s.z-me.z)<11)||null;
   g.speed=Math.abs(me.v);g.rpm=1800+(g.speed%70)*70+g.speed*8;
 }
@@ -48,6 +49,7 @@ function renderExplore(now){
     drawMesh(city,IDENT);
     car(save.car,save.look[save.car],p,me.yaw,me.pitch,cam,{steer:me.steer,spin:me.spin,brake:input.brake&&me.v>5,boost:input.nitro&&me.v>30});
     for(const q of parked){if(Math.hypot(q.x-me.x,q.z-me.z)<220)car(q.m,{paint:q.paint,stripe:0,wing:1,rim:q.m%4,neon:0},[q.x,.1,q.z],q.yaw,0,cam,{low:Math.hypot(q.x-me.x,q.z-me.z)>60,showroom:true})}
+    drawLife(cam,now);
     for(const s of spots){const sy=s.y||0;quadFx(glows,[s.x,sy+.15,s.z],[8,0,0],[0,0,8],s.col,.8);
       for(let k=0;k<5;k++)quadFx(glows,[s.x,sy+1.5+k*2.4+(now/600%1),s.z],[cam.r[0]*1.4,0,cam.r[2]*1.4],[0,1.6,0],s.col,.5-k*.08)}
     if(me.y>22){const u=now/1000,mod=(v,m)=>((v%m)+m)%m;for(let i=0;i<160;i++){const q=add(add(add(p,cam.r,mod(i*7.31+u,36)-18),f,(i*11.93)%34-6),[0,1,0],mod(i*3.17-u*2,12)-2);quadFx(glows,q,[cam.r[0]*.05,0,cam.r[2]*.05],[0,.05,0],[.9,.93,1],.8)}}
