@@ -13,17 +13,19 @@ const hit=(x,y)=>visible().find(n=>Math.hypot(x-BTN[n][0],y-BTN[n][1])<BTN[n][2]
 addEventListener("pointerdown",e=>{
   startAudio();
   if(state==="intro"){if(!e.target.closest("#wheel"))introTap();return}
-  if(state!=="race")return;
+  if(state!=="race"&&state!=="explore")return;
   const [x,y]=toStage(e),b=hit(x,y);
-  if(b==="pause"){show("pause");return}
+  if(state==="explore"&&nearSpot&&x>300&&x<670&&y>96&&y<158){useSpot();return}
+  if(b==="pause"){if(state==="race")show("pause");else go("home");return}
   pointers.set(e.pointerId,{x,y,ox:x,oy:y,stick:!b&&save.set.touch==="glissière"&&x<W/2&&y>130});
 });
 addEventListener("pointermove",e=>{const p=pointers.get(e.pointerId);if(p)[p.x,p.y]=toStage(e)});
 const up=e=>pointers.delete(e.pointerId);addEventListener("pointerup",up);addEventListener("pointercancel",up);
 addEventListener("keydown",e=>{const n=e.key.toLowerCase();keys[n]=true;startAudio();
   if(state==="intro"){if(shot>=0&&(n===" "||n==="enter"))endIntro();else introTap()}
-  else if(n==="p"||n==="escape"){if(state==="race")show("pause");else if(state==="pause")show("race")}
-  if(n.startsWith("arrow")||(n===" "&&state==="race"))e.preventDefault()});
+  else if(n==="p"||n==="escape"){if(state==="race")show("pause");else if(state==="pause")show("race");else if(state==="explore")go("home")}
+  else if(n==="enter"&&state==="explore"){e.preventDefault();useSpot()}
+  if(n.startsWith("arrow")||(n===" "&&(state==="race"||state==="explore")))e.preventDefault()});
 addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 addEventListener("blur",()=>{pointers.clear();for(const x in keys)keys[x]=false});
 addEventListener("contextmenu",e=>e.preventDefault());
