@@ -100,4 +100,4 @@ function drawWorld(x,z,range){
   for(const c of world)if(c.d<range){drawMesh(c.base,IDENT);drawMesh(c.hi||c.lo,IDENT)}
 }
 /* le lointain garde une brume légère pour que les montagnes restent visibles */
-function drawFar(){const e=weatherEnv();gl.uniform1f(main.u.uFogK,e.fogK*(g.wx.type==="sand"&&g.wx.k>.3?.6:.2));drawMesh(far,IDENT);gl.uniform1f(main.u.uFogK,e.fogK)}
+function drawFar(){if(hdList){drawMesh(far,IDENT);return}const e=weatherEnv();gl.uniform1f(main.u.uFogK,e.fogK*(g.wx.type==="sand"&&g.wx.k>.3?.6:.2));drawMesh(far,IDENT);gl.uniform1f(main.u.uFogK,e.fogK)}

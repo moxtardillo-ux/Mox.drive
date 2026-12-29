@@ -23,7 +23,7 @@ layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNor;layout(location=
 uniform mat4 uVP,uM;out vec3 vP,vN,vC,vL;out float vM;
 void main(){vec4 w=uM*vec4(aPos,1.);vP=w.xyz;vL=aPos;vN=mat3(uM)*aNor;vC=aCol;vM=aMat;gl_Position=uVP*w;}`,
 `in vec3 vP,vN,vC,vL;in float vM;out vec4 o;
-uniform vec3 uEye,uPaint,uRim;uniform float uTime;uniform int uMirror;uniform vec2 uRes;uniform sampler2D uRefl,uSigns;
+uniform vec3 uEye,uPaint,uRim;uniform float uTime;uniform int uMirror,uRefOn;uniform vec2 uRes;uniform sampler2D uRefl,uSigns;
 ${SKY}${NOISE}${SHADOW}
 vec3 lin(vec3 c){return pow(max(c,0.),vec3(2.2));}
 void main(){
@@ -66,7 +66,7 @@ void main(){
     float fc=.04+.96*pow(1.-ndv,5.),cd=nh*nh*(.0001-1.)+1.;
     c=c*(1.-fc*.7)+env*(fc+.06)+sun*min(.0001/(3.1416*cd*cd),60.)*ndl*sh*.12;
     c+=alb*sun*step(.985,h13(floor(vL*260.)))*pow(nh,30.)*sh*near*1.5;}
-  if(mirror>0.&&uMirror==0){vec2 uv=gl_FragCoord.xy/uRes+n.xz*(m==14?.09:.015);
+  if(mirror>0.&&uMirror==0&&uRefOn==1&&abs(vP.y)<1.5){vec2 uv=gl_FragCoord.xy/uRes+n.xz*(m==14?.09:.015);
     float lod=m==14?1.2:rough*5.;vec3 rf=textureLod(uRefl,clamp(uv,.002,.998),lod).rgb;
     float fr=.04+.96*pow(1.-ndv,4.);c=mix(c,rf,clamp(mirror*(.25+fr),0.,.85));}
   if(m==4)c=lin(vC)*5.;
@@ -156,7 +156,7 @@ function hdSize(w,h){
   prevVP=null;
 }
 const bindTex=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)};
-function renderHD(cam,env,scene,focus,motion){
+function renderHD(cam,env,scene,focus,motion,reflect=true){
   renderSize();hdSize(fb.w,fb.h);glows=[];shades=[];
   const V=lookAt(cam.eye,cam.at),proj=perspective(cam.fov,16/9,.35,4500),vp=mul(proj,V.m);Object.assign(cam,{r:V.r,u:V.u});
   /* la scène est d'abord notée, puis dessinée trois fois : ombres, reflet, image */
@@ -178,13 +178,13 @@ function renderHD(cam,env,scene,focus,motion){
     gl.bindVertexArray(null);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);
     const M=mirror?mul(vp,new Float32Array([1,0,0,0, 0,-1,0,0, 0,0,1,0, 0,0,0,1])):vp;
     gl.useProgram(hdMain.p);common(hdMain.u);gl.uniformMatrix4fv(hdMain.u.uVP,false,M);gl.uniformMatrix4fv(hdMain.u.uLightVP,false,lvp);
-    gl.uniform3fv(hdMain.u.uEye,mirror?flip(cam.eye):cam.eye);gl.uniform1f(hdMain.u.uTime,time);gl.uniform1i(hdMain.u.uMirror,mirror?1:0);gl.uniform2f(hdMain.u.uRes,w,h);
+    gl.uniform3fv(hdMain.u.uEye,mirror?flip(cam.eye):cam.eye);gl.uniform1f(hdMain.u.uTime,time);gl.uniform1i(hdMain.u.uMirror,mirror?1:0);gl.uniform1i(hdMain.u.uRefOn,reflect?1:0);gl.uniform2f(hdMain.u.uRes,w,h);
     gl.uniform1i(hdMain.u.uShadow,5);gl.uniform1i(hdMain.u.uRefl,6);gl.uniform1i(hdMain.u.uSigns,4);
     bindTex(5,hd.st);bindTex(6,mirror?null:hd.refl.t);draw(hdMain);
     return M;
   };
   /* 2. reflet planaire */
-  view(hd.refl,true);bindTex(6,hd.refl.t);gl.generateMipmap(gl.TEXTURE_2D);
+  if(reflect){view(hd.refl,true);bindTex(6,hd.refl.t);gl.generateMipmap(gl.TEXTURE_2D)}
   /* 3. image */
   view(hd.ms,false);
   gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);flushFx(shades,vp);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);flushFx(glows,vp);

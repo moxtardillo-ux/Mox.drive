@@ -63,7 +63,8 @@ function renderTrack(t){
   }
   const yaw=me.h-(portrait?0:g.steer*.2+g.slip);
   cam.head=add(me.p,[Math.sin(yaw)*1.8,1,Math.cos(yaw)*1.8]);cam.headDir=norm([Math.sin(yaw),-.09,Math.cos(yaw)]);
-  render(cam,weatherEnv(),()=>{
+  const draw=g.cfg.hd&&HD_OK?(c,e,fn,boost)=>renderHD(c,e,fn,me.p,boost*.6,false):render;
+  draw(cam,weatherEnv(),()=>{
     drawFar();drawWorld(me.p[0],me.p[2],700);
     const braking=!portrait&&input.brake&&g.speed>60;
     car(save.car,look,add(me.p,[0,g.y,0]),yaw,me.pitch+g.vy*.012,cam,{dmg:g.fan?1-g.hp/100:0,brake:braking,drift:portrait?0:g.drift,boost:g.boost&&!portrait,spin:g.spin,steer:g.steer});

@@ -60,8 +60,8 @@ function buildCity(){
   b.box(330,.1,60,90,.4,7,[.4,.27,.16],0);for(let x=292;x<=375;x+=9)for(const s of[-3,3])b.box(x,-.6,60+s,.5,2.2,.5,[.3,.2,.12],0);
   /* le volcan Olomo Tumradoko, au large */
   b.cone(1300,-8,-120,520,90,330,40,[.16,.1,.09]);b.cone(1300,322,-120,90,62,14,24,[1,.38,.04],4);
-  for(const [x,z,s] of[[-900,-700,300],[-1000,100,380],[-850,800,280]])b.cone(x,-4,z,s,20,s*.55,12,[.2,.34,.3]);
   T=keep;
+  buildMountain(b,r);
   spots.push({x:216,z:-180,name:"Circuit Sunset Beach",hint:"Lancer la course",col:[1,.15,.45],track:0},
              {x:216,z:180,name:"Circuit Ocean Drive",hint:"Lancer la course",col:[1,.6,.05],track:5});
   return city=b.mesh();
