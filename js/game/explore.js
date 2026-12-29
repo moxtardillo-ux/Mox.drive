@@ -31,13 +31,16 @@ function updateExplore(dt){
 }
 function renderExplore(now){
   const e=TRACKS[0];e.sunDir=e.sunDir||norm(e.sun);
-  const env={...e,night:.08,fogK:.0009,top:[.08,.38,.8],low:[1,.72,.55],fog:[.9,.72,.62]};
+  const env={...e,night:.08,fogK:.0009,top:[.1,.3,.68],low:[1,.66,.45],fog:[.92,.68,.56],
+    /* soleil bas, fin d'après-midi : longues ombres */
+    sunDir:norm([.62,.3,.55]),sunCol:[1.25,.92,.66]};
   const p=[me.x,0,me.z],f=[Math.sin(me.yaw),0,Math.cos(me.yaw)];
   const cam={eye:add(add(p,f,-7.5),[0,1,0],3),at:add(add(p,f,6),[0,1,0],1),fov:.95+Math.abs(me.v)/1600};
-  render(cam,env,()=>{
+  const draw=HD_OK?(c,en,fn)=>renderHD(c,en,fn,p,clamp(Math.abs(me.v)/260,0,.8)):render;
+  draw(cam,env,()=>{
     drawMesh(city,IDENT);
     car(save.car,save.look[save.car],p,me.yaw,0,cam,{steer:me.steer,spin:me.spin,brake:input.brake&&me.v>5,boost:input.nitro&&me.v>30});
-    for(const q of parked){if(Math.hypot(q.x-me.x,q.z-me.z)<220)car(q.m,{paint:q.paint,stripe:0,wing:1,rim:q.m%4,neon:0},[q.x,.1,q.z],q.yaw,0,cam,{low:true,showroom:true})}
+    for(const q of parked){if(Math.hypot(q.x-me.x,q.z-me.z)<220)car(q.m,{paint:q.paint,stripe:0,wing:1,rim:q.m%4,neon:0},[q.x,.1,q.z],q.yaw,0,cam,{low:Math.hypot(q.x-me.x,q.z-me.z)>60,showroom:true})}
     for(const s of spots){quadFx(glows,[s.x,.15,s.z],[8,0,0],[0,0,8],s.col,.8);
       for(let k=0;k<5;k++)quadFx(glows,[s.x,1.5+k*2.4+(now/600%1),s.z],[cam.r[0]*1.4,0,cam.r[2]*1.4],[0,1.6,0],s.col,.5-k*.08)}
     /* fumée du volcan */

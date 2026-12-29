@@ -134,7 +134,7 @@ class Builder{
     return{vao,b,n:this.v.length/10}}
 }
 function freeMesh(m){gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.b)}
-function drawMesh(m,mat){gl.uniformMatrix4fv(main.u.uM,false,mat);gl.bindVertexArray(m.vao);gl.drawArrays(gl.TRIANGLES,0,m.n)}
+function drawMesh(m,mat){if(hdList){hdList.push([m,mat,curPaint,curRim]);return}gl.uniformMatrix4fv(main.u.uM,false,mat);gl.bindVertexArray(m.vao);gl.drawArrays(gl.TRIANGLES,0,m.n)}
 
 /* halos, ombres */
 const fxVao=gl.createVertexArray(),fxBuf=gl.createBuffer();

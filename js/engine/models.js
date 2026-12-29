@@ -118,7 +118,8 @@ function wheelMesh(wr,low){
 function car(model,look,pos,yaw,pitch,cam,o={}){
   const dmg=o.dmg||0;if(dmg>.25)look={...look,dent:dmg>.6?2:1,wing:dmg>.6?0:look.wing};
   const m=carMesh(model,look,o.low);
-  gl.uniform3fv(main.u.uPaint,hex(PAINTS[look.paint]).map(v=>v*(1-dmg*.6)));gl.uniform3fv(main.u.uRim,hex(RIMS[look.rim]));
+  curPaint=hex(PAINTS[look.paint]).map(v=>v*(1-dmg*.6));curRim=hex(RIMS[look.rim]);
+  if(!hdList){gl.uniform3fv(main.u.uPaint,curPaint);gl.uniform3fv(main.u.uRim,curRim)}
   const M=place(pos,yaw,pitch);if(dmg>.3&&Math.random()<dmg*.5)puffFx(add(pos,[Math.sin(yaw)*1.4,1,Math.cos(yaw)*1.4],1),dmg);drawMesh(m,M);
   const wm=wheelMesh(m.wr,o.low),spin=o.spin||0;
   for(const w of m.wheels){const th=(w.s<0?Math.PI:0)+(w.front?-(o.steer||0)*.42:0),c=Math.cos(spin*w.s),s=Math.sin(spin*w.s);

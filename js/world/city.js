@@ -3,11 +3,25 @@
 const XS=[-240,-120,0,120,216],ZS=[-360,-240,-120,0,120,240,360],RW=8;
 const solids=[],spots=[];let city=null,parked=[];
 const PASTEL=[[.98,.62,.68],[.55,.86,.82],[.99,.87,.6],[.72,.68,.94],[.98,.74,.55],[.93,.93,.9],[.6,.78,.96]];
+/* prisme aux angles arrondis, normales lissées */
+function rounded(b,x,y,z,w,h,d,R,col,m=0){
+  const pts=[],nor=[];R=Math.min(R,w/2,d/2);
+  [[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([sx,sz],q)=>{for(let k=0;k<=10;k++){const a=(q+k/10)*1.5708,c=Math.cos(a),s=Math.sin(a);
+    pts.push([x+sx*(w/2-R)+c*R,z+sz*(d/2-R)+s*R]);nor.push([c,0,s])}});
+  const y0=y-h/2,y1=y+h/2,n=pts.length;
+  for(let i=0;i<n;i++){const j=(i+1)%n,[ax,az]=pts[i],[bx,bz]=pts[j];
+    for(const [px,py,pz,nn] of[[ax,y0,az,nor[i]],[bx,y0,bz,nor[j]],[bx,y1,bz,nor[j]],[ax,y0,az,nor[i]],[bx,y1,bz,nor[j]],[ax,y1,az,nor[i]]])b.vert([px,py,pz],nn,col,m);
+    for(const p of[[x,y1,z],[ax,y1,az],[bx,y1,bz]])b.vert(p,[0,1,0],col,m);
+    for(const p of[[x,y0,z],[bx,y0,bz],[ax,y0,az]])b.vert(p,[0,-1,0],col,m)}
+}
 function decoBlock(b,x,z,w,d,h,col){
-  b.box(x,h/2,z,w,h,d,col,0);
-  for(let y=3.2;y<h-1;y+=3.6){b.box(x,y,z,w+.12,1.5,d+.12,[.1,.2,.3],2);b.box(x,y+1.1,z,w+.9,.22,d+.9,[.96,.95,.92],0)}
-  b.box(x,h+.25,z,w+.6,.5,d+.6,[.96,.95,.92],0);
-  b.box(x,h+1.8,z,w*.28,3,d*.28,col,0);b.box(x,h+3.5,z,w*.34,.4,d*.34,[.2,.95,.9],4);
+  const R=Math.min(w,d)*.18,white=[.96,.95,.92];
+  rounded(b,x,h/2,z,w,h,d,R,col);
+  for(let y=3.2;y<h-1;y+=3.6){rounded(b,x,y,z,w+.12,1.5,d+.12,R+.06,[.1,.2,.3],2);rounded(b,x,y+1.1,z,w+.9,.22,d+.9,R+.45,white)}
+  rounded(b,x,h+.25,z,w+.6,.5,d+.6,R+.3,white);
+  /* auvent du rez-de-chaussée et couronnement art déco */
+  rounded(b,x,2.9,z,w+2,.18,d+2,R+1,col);
+  rounded(b,x,h+1.8,z,w*.28,3,d*.28,1.2,col);rounded(b,x,h+3.5,z,w*.34,.4,d*.34,1.5,[.2,.95,.9],4);
   solids.push([x,z,w/2,d/2]);
 }
 function dealer(b,x,z,name,col,models){
