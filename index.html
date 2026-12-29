@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Mox Drive World</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+<canvas id="gl" aria-label="Mox Drive en 3D"></canvas>
+<canvas id="hud" width="1920" height="1080"></canvas>
+
+<div class="screen on" id="intro">
+  <div class="card" id="card1">
+    <svg width="230" height="230" viewBox="0 0 200 200" role="img" aria-label="Logo Mox Animation">
+      <defs>
+        <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#8d99ad"/><stop offset=".55" stop-color="#3b4457"/><stop offset="1" stop-color="#cfd7e6"/></linearGradient>
+        <linearGradient id="blu" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1d3f7a"/><stop offset="1" stop-color="#050a1c"/></linearGradient>
+        <clipPath id="hx"><path d="M100 6L181 53V147L100 194L19 147V53Z"/></clipPath>
+      </defs>
+      <path d="M100 6L181 53V147L100 194L19 147V53Z" fill="url(#chr)"/>
+      <path d="M100 19L170 59V141L100 181L30 141V59Z" fill="url(#blu)" stroke="#0a0e1a" stroke-width="2"/>
+      <path d="M46 142V58l20-6v96z" fill="#e8eef9"/><path d="M66 52l34 38v30L66 84z" fill="#aab6cc"/>
+      <path d="M134 52l-34 38v30l34-36z" fill="#6f7d98"/><path d="M154 142V58l-20-6v96z" fill="#c7d1e3"/>
+      <path d="M46 58l20-6 34 38 34-38 20 6" fill="none" stroke="#fff" stroke-width="2"/>
+      <g clip-path="url(#hx)"><path class="sweep" d="M40 0h34L14 200h-34z" fill="#fff" opacity=".28"/></g>
+    </svg>
+    <div class="metal">MOX ANIMATION</div><div class="small">ENTERTAINMENT</div>
+  </div>
+  <div class="card" id="card2">
+    <svg width="300" height="240" viewBox="0 0 300 240" role="img" aria-label="Logo Mox Supercar Motors">
+      <defs>
+        <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff3b55"/><stop offset=".5" stop-color="#a30b23"/><stop offset="1" stop-color="#4a020d"/></linearGradient>
+        <linearGradient id="chr2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#9aa5b9"/><stop offset=".6" stop-color="#596378"/><stop offset="1" stop-color="#e3e9f4"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c4"/><stop offset=".45" stop-color="#c9983a"/><stop offset=".55" stop-color="#7a5415"/><stop offset="1" stop-color="#f0d38a"/></linearGradient>
+        <clipPath id="sh"><path d="M150 8L262 40Q258 170 150 232Q42 170 38 40Z"/></clipPath>
+      </defs>
+      <path d="M150 8L262 40Q258 170 150 232Q42 170 38 40Z" fill="url(#gold)"/>
+      <path d="M150 20L250 49Q246 162 150 218Q54 162 50 49Z" fill="url(#red)" stroke="#2a0207" stroke-width="3"/>
+      <path d="M62 128Q70 108 96 103Q122 76 162 76Q192 77 214 102Q238 105 240 124L234 134H214A19 19 0 00176 134H124A19 19 0 0086 134H64Z" fill="url(#chr2)" stroke="#20242e" stroke-width="2"/>
+      <path d="M108 102Q128 84 150 84V102ZM157 84Q184 86 199 102H157Z" fill="#111827"/>
+      <g fill="#14161d" stroke="url(#chr2)" stroke-width="5"><circle cx="105" cy="136" r="15"/><circle cx="195" cy="136" r="15"/></g>
+      <text x="150" y="65" text-anchor="middle" font="" style="font:italic 900 34px system-ui" fill="url(#gold)">MOX</text>
+      <path d="M92 170H208" stroke="url(#gold)" stroke-width="3"/>
+      <text x="150" y="188" text-anchor="middle" style="font:800 13px system-ui;letter-spacing:3px" fill="#ffe9b0">SUPERCARS</text>
+      <g clip-path="url(#sh)"><path class="sweep" d="M110 0h34L70 240H36z" fill="#fff" opacity=".22"/></g>
+    </svg>
+    <div class="metal" style="font-size:36px">SUPERCAR MOTORS</div><div class="small">PRÉSENTE</div>
+  </div>
+  <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+  <div id="brand"><div class="title" style="font-size:58px">MOX DRIVE<small>WORLD</small></div></div>
+  <div id="cap"></div>
+  <button id="wheel" aria-label="Toucher le pneu pour entrer"><svg viewBox="0 0 200 200" width="96" height="96">
+<circle cx="100" cy="100" r="94" fill="none" stroke="#ffffff30" stroke-width="7"/><circle class="load" cx="100" cy="100" r="94" fill="none" stroke="#3df5ff" stroke-width="7"/>
+<g class="tyre"><circle cx="100" cy="100" r="66" fill="none" stroke="#17181d" stroke-width="30"/><circle cx="100" cy="100" r="76" fill="none" stroke="#3b3e48" stroke-width="10" stroke-dasharray="9 8"/>
+<circle cx="100" cy="100" r="50" fill="#0c0d11" stroke="#c9ccd4" stroke-width="6"/><path d="M94 100L90 52h20l-4 48z" fill="#d9dee8" transform="rotate(0 100 100)"/><path d="M94 100L90 52h20l-4 48z" fill="#d9dee8" transform="rotate(72 100 100)"/><path d="M94 100L90 52h20l-4 48z" fill="#d9dee8" transform="rotate(144 100 100)"/><path d="M94 100L90 52h20l-4 48z" fill="#d9dee8" transform="rotate(216 100 100)"/><path d="M94 100L90 52h20l-4 48z" fill="#d9dee8" transform="rotate(288 100 100)"/><circle cx="100" cy="100" r="13" fill="#ff1f5a" stroke="#fff" stroke-width="3"/></g></svg></button>
+  <div id="hint">TOUCHE POUR PASSER</div><div id="flash"></div>
+</div>
+
+<div class="screen" id="home" style="background:linear-gradient(90deg,rgba(3,4,12,.9),rgba(3,4,12,.35) 48%,transparent 62%)">
+  <div class="title in">MOX DRIVE<small>WORLD</small></div>
+  <div class="in" style="font:700 12px system-ui;letter-spacing:7px;color:#c9a45c;margin:8px 0 18px">MOX SUPERCAR MOTORS</div>
+  <div style="display:grid;grid-template-columns:196px 196px;gap:10px">
+    <button class="tile go in" data-go="cups" style="grid-column:span 2" data-icon="cup"><span><span style="font-size:27px">COUPES</span><small>Championnats et trophées</small></span></button>
+    <button class="tile in" data-go="modes" data-icon="flag" style="grid-column:span 2"><span><span style="font-size:22px">COURSE</span><small>Normale ou fantastique</small></span></button>
+    <button class="tile in" data-go="garage" data-icon="car"><span>GARAGE<small>Voitures et réglages</small></span></button>
+        <button class="tile in" data-go="settings" data-icon="gear"><span>RÉGLAGES<small>Commandes, image, son</small></span></button>
+    <button class="tile in" id="myMusic" data-icon="music" style="grid-column:span 2"><span>MUSIQUE<small id="songName">Choisir un fichier</small></span></button>
+  </div>
+  <div style="position:absolute;right:30px;top:22px;display:flex;gap:10px"><span class="chip" id="homeMoney"></span><span class="chip" id="homeCups"></span></div>
+  <div style="position:absolute;right:30px;bottom:22px;text-align:right" id="homeCar"></div>
+  <input type="file" id="file" accept="audio/*" hidden>
+</div>
+
+<div class="screen" id="tracks" style="background:rgba(5,6,15,.82)">
+  <h2 id="trTitle">Course normale</h2>
+  <div class="row" id="trackList" style="margin-top:14px;justify-content:center"></div>
+  <div id="raceOpts" style="margin-top:14px;display:grid;gap:8px"></div>
+  <button data-go="modes" style="position:absolute;left:36px;bottom:16px">Retour</button>
+  <button class="go" id="startRace" style="position:absolute;right:36px;bottom:16px;font-size:24px">COURIR</button>
+</div>
+
+<div class="screen" id="modes" style="background:rgba(5,6,15,.82)">
+  <h2>Course</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:40px">
+    <button class="tile in" data-go="tracks" data-icon="flag" style="height:190px;flex-direction:column;justify-content:center;text-align:center"><span><span style="font-size:22px">NORMALE</span><small>8 circuits · météo au choix</small></span></button>
+    <button class="tile go in" data-go="fantasy" data-icon="bolt" style="height:190px;flex-direction:column;justify-content:center;text-align:center"><span><span style="font-size:22px">FANTASTIQUE</span><small>Tremplins, trains, explosions, raccourcis</small></span></button>
+    <button class="tile in" disabled data-icon="versus" style="height:190px;flex-direction:column;justify-content:center;text-align:center"><span><span style="font-size:22px">VRAIS JOUEURS</span><small>Bientôt</small></span></button>
+  </div>
+  <button data-go="home" style="position:absolute;left:36px;bottom:22px">Retour</button>
+</div>
+
+<div class="screen" id="ceremony" style="padding:0">
+  <div style="position:absolute;top:0;left:0;right:0;height:46px;background:#000"></div><div style="position:absolute;bottom:0;left:0;right:0;height:96px;background:#000"></div>
+  <div id="cerTitle" style="position:absolute;top:58px;width:100%;text-align:center;font:italic 900 30px system-ui;text-shadow:3px 3px 0 #ff1f5a,0 0 14px #000"></div>
+  <div style="position:absolute;bottom:14px;left:40px;right:210px;font:700 19px system-ui"><b id="cerWho" style="color:#3df5ff"></b><div id="cerEn"></div><div id="cerFr" style="color:#aab6d0;font-size:15px;font-weight:600"></div></div>
+  <button class="go" id="cerSkip" style="position:absolute;right:30px;bottom:26px">Passer</button>
+</div>
+
+<div class="screen" id="cups" style="background:rgba(5,6,15,.82)">
+  <h2>Coupes</h2>
+  <div id="cupList" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px"></div>
+  <button data-go="home" style="position:absolute;left:36px;bottom:22px">Retour</button>
+  <button id="cerDemo" style="position:absolute;right:36px;bottom:22px">Aperçu de la cérémonie</button>
+</div>
+
+<div class="screen" id="standings" style="background:rgba(3,4,12,.9);text-align:center">
+  <h2 id="stTitle"></h2><p id="stText" style="margin:6px 0"></p><table id="stTable"></table>
+  <div class="row" style="justify-content:center"><button class="go" id="nextRace"></button><button data-go="home">Quitter</button></div>
+</div>
+
+<div class="screen" id="garage" style="background:linear-gradient(90deg,rgba(3,4,12,.9) 40%,transparent 62%)">
+  <h2>Garage</h2><b id="money" style="position:absolute;right:36px;top:26px;font-size:26px;color:#ffd23f"></b>
+  <div style="position:absolute;left:36px;top:80px;width:430px;display:grid;gap:8px" id="options"></div>
+  <div style="position:absolute;right:36px;top:350px;width:390px" id="stats"></div>
+  <button data-go="home" style="position:absolute;left:36px;bottom:14px">Retour</button>
+  <button class="go" data-go="modes" style="position:absolute;right:36px;bottom:14px">Courir</button>
+</div>
+
+<div class="screen" id="settings" style="background:rgba(5,6,15,.85)">
+  <h2>Réglages</h2>
+  <div id="setList" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px"></div>
+  <p style="color:#aab;margin-top:24px">Tactile : glisse le pouce à gauche pour tourner. Clavier : flèches ou ZQSD, Espace pour la nitro, P pour la pause. Drift : frein + virage à grande vitesse.</p>
+  <button data-go="home" style="position:absolute;left:36px;bottom:22px">Retour</button>
+</div>
+
+<div class="screen" id="pause" style="background:rgba(0,0,0,.65);text-align:center">
+  <h2 style="margin-top:130px">Pause</h2>
+  <div style="display:grid;gap:12px;width:280px;margin:24px auto">
+    <button class="go" id="resume">Reprendre</button><button id="restart">Recommencer</button><button data-go="home">Abandonner</button>
+  </div>
+</div>
+
+<div class="screen" id="results" style="background:rgba(0,0,0,.6);text-align:center">
+  <h2 id="resTitle" style="margin-top:80px;font-size:66px"></h2>
+  <p id="resText" style="font-size:22px;line-height:1.8"></p>
+  <div class="row" style="justify-content:center"><button class="go" id="again">Rejouer</button><button data-go="garage">Garage</button><button data-go="home">Accueil</button></div>
+</div>
+</div>
+<script src="js/utils.js"></script>
+<script src="js/engine/gl.js"></script>
+<script src="js/engine/textures.js"></script>
+<script src="js/engine/models.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/world/track.js"></script>
+<script src="js/world/scenery.js"></script>
+<script src="js/world/hazards.js"></script>
+<script src="js/game/race.js"></script>
+<script src="js/game/ceremony.js"></script>
+<script src="js/game/hud.js"></script>
+<script src="js/engine/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui/screens.js"></script>
+<script src="js/ui/garage.js"></script>
+<script src="js/ui/intro.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
