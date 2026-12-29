@@ -36,7 +36,6 @@ function cups(){
     b.innerHTML=`${icon("cup")}<span><span style="font-size:22px">${c.name}</span><small>${c.tracks.length} courses · 8 pilotes · prime ${c.prize}</small><small>${won?"Trophée "+["d'or","d'argent","de bronze"][won-1]:"Pas encore de trophée"}</small></span>`;
     if(won)b.querySelector("svg").style.color=["#ffd23f","#dfe6f2","#d8904f"][won-1];l.append(b)});
 }
-$("goExplore").onclick=()=>startExplore();
 $("startRace").onclick=()=>{const c=save.race;newRace(false,fanSel?{track:c.fanTrack,racers:c.racers,laps:c.laps,weather:"auto"}:{...c});show("race")};
 const replay=()=>{const c=g.cfg;if(c.cup)cupRace({...c.cup,step:c.step,pts:c.pts.slice()});else{newRace(false,{...c});show("race")}};
 $("resume").onclick=()=>show("race");$("restart").onclick=$("again").onclick=replay;
